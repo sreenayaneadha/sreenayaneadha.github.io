@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Technical projects, Sreenayan Eadha</title>
+  <meta name="description" content="Three cybersecurity projects by Sreenayan Eadha.">
+  <meta property="og:title" content="Technical projects, Sreenayan Eadha">
+  <meta property="og:description" content="Three cybersecurity projects by Sreenayan Eadha.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#060b26">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300;125,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=15">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="wordmark" href="index.html" aria-label="Sreenayan Eadha, home">Sreenayan Eadha</a>
+      <nav aria-label="Portfolio pages">
+        <ul class="nav__links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="video.html">Video</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="slides.html">Slides</a></li>
+        <li><a href="goals.html">Goals</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        </ul>
+      </nav>
+      <a class="nav__out" href="https://www.linkedin.com/in/sreenayaneadha" rel="me noopener" target="_blank">LinkedIn</a>
+      <details class="menu">
+        <summary>Menu</summary>
+        <ul class="menu__panel">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="video.html">Video</a></li>
+          <li><a href="writing.html">Writing</a></li>
+          <li><a href="slides.html">Slides</a></li>
+          <li><a href="goals.html">Goals</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="https://www.linkedin.com/in/sreenayaneadha" rel="me noopener" target="_blank">LinkedIn</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-head" aria-labelledby="page-title">
+      <div class="container page-head__grid">
+        <h1 id="page-title">Technical projects</h1>
+        <p class="lead">Three cybersecurity projects, with code on GitHub.</p>
+      </div>
+    </section>
+
+    <section class="section--s" aria-labelledby="numbers-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="numbers-title">Key results</h2>
+        </div>
+        <div class="figures">
+          <div><span class="fig">10,000</span><p>Monte Carlo iterations in the risk simulation</p></div>
+          <div><span class="fig">37</span><p>unauthorized HR accounts with payroll access</p></div>
+          <div><span class="fig">35</span><p>critical Separation of Duties violations flagged by automated SQL checks</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="sim-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="sim-title">Try the risk simulation</h2>
+          <p class="lead">A simplified version of my FAIR model that runs in your browser. Change the inputs and it simulates 10,000 years of attacks.</p>
+        </div>
+        <div class="sim" data-sim>
+          <form class="sim__controls" aria-label="Simulation inputs" onsubmit="return false">
+            <div class="sim__field">
+              <label for="sim-freq">Attacks per year</label>
+              <output for="sim-freq" id="sim-freq-out">3</output>
+              <input type="range" id="sim-freq" name="freq" min="0.5" max="12" step="0.5" value="3">
+            </div>
+            <div class="sim__field">
+              <label for="sim-typ">Typical loss per attack</label>
+              <output for="sim-typ" id="sim-typ-out">$80K</output>
+              <input type="range" id="sim-typ" name="typ" min="10" max="500" step="10" value="80">
+            </div>
+            <div class="sim__field">
+              <label for="sim-max">Worst-case loss per attack</label>
+              <output for="sim-max" id="sim-max-out">$400K</output>
+              <input type="range" id="sim-max" name="max" min="50" max="2000" step="50" value="400">
+            </div>
+            <button type="button" class="btn btn--secondary" data-sim-run>Run again</button>
+          </form>
+          <div class="sim__result">
+            <dl class="sim__stats">
+              <div><dt>Average annual loss</dt><dd class="fig" data-out="mean"></dd></div>
+              <div><dt>1-in-10-year loss</dt><dd class="fig" data-out="p90"></dd></div>
+              <div><dt>Years with no loss</dt><dd class="fig" data-out="zero"></dd></div>
+            </dl>
+            <figure class="sim__chart">
+              <svg class="hist" data-hist viewBox="0 0 600 220" preserveAspectRatio="none" role="img" aria-label="Chart: distribution of simulated annual losses"></svg>
+              <figcaption class="caption"><span>Annual loss across 10,000 simulated years. The white line marks the 1-in-10-year loss.</span> <span data-out="range"></span></figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="caption">Illustrative inputs, not company data. Attacks follow a Poisson distribution and each loss a triangular distribution. <a class="link" href="https://github.com/sreenayaneadha/FAIR-Cybersecurity-Risk-Simulation" target="_blank" rel="noopener">Full model on GitHub</a></p>
+        <noscript><p class="caption">Turn on JavaScript to run the simulation.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="work-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="work-title">Projects</h2>
+        </div>
+        <div class="rows">
+          <div class="row">
+            <div><h3>Cyber Risk Quantification Simulation</h3><p class="muted">Python, NumPy, Matplotlib</p></div>
+            <div class="prose">
+              <p>A Python simulation that uses the FAIR method to estimate the financial impact of cyber attacks, shown as a distribution of possible losses.</p>
+              <p><a href="https://github.com/sreenayaneadha/FAIR-Cybersecurity-Risk-Simulation" target="_blank" rel="noopener">View the code on GitHub</a></p>
+            </div>
+          </div>
+          <div class="row">
+            <div><h3>Enterprise Identity Governance Audit Tool</h3><p class="muted">Python, SQLite, SQL</p></div>
+            <div class="prose">
+              <p>A tool that reviews 500 synthetic employee records across five departments and produces a compliance report of risky accounts.</p>
+              <p><a href="https://github.com/sreenayaneadha/enterprise-access-governance" target="_blank" rel="noopener">View the code on GitHub</a></p>
+            </div>
+          </div>
+          <div class="row">
+            <div><h3>Zero Trust Access Deployment</h3><p class="muted">Cloudflare Access, RBAC, OTP</p></div>
+            <div class="prose">
+              <p>A Zero Trust setup using Cloudflare Access, with role-based access rules and one-time password sign-in.</p>
+              <p><a href="https://github.com/sreenayaneadha/cloudflare-zerotrust-lab" target="_blank" rel="noopener">View the code on GitHub</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container next" aria-label="Back to start"><a href="index.html"><span><small>Back to</small><strong>Home</strong></span></a></section>
+  </main>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__id">
+        <p class="footer__name">Sreenayan Eadha</p>
+        <p class="footer__role">Cybersecurity and Risk Management, UT Dallas</p>
+      </div>
+      <ul class="footer__links">
+        <li><a href="mailto:esreenine@gmail.com">esreenine@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/sreenayaneadha" rel="me noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="https://github.com/sreenayaneadha" rel="me noopener" target="_blank">GitHub</a></li>
+        <li><a href="assets/Sreenayan-Eadha-Resume.pdf">Resume (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="container"><p class="footer__legal">Created for Business Communication at The University of Texas at Dallas, 2026.</p></div>
+  </footer>
+  <script src="js/site.js?v=9" defer></script>
+  <script>document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
